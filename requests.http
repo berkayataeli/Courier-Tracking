@@ -1,0 +1,33 @@
+### Sample requests (IntelliJ HTTP Client / VS Code REST Client)
+### Scenario: courier-1 approaches Ataşehir MMM Migros, enters, leaves, re-enters within 1 minute (not counted),
+### then re-enters after 1 minute (counted).
+
+### List stores
+GET http://localhost:8080/api/stores
+
+### Single location: outside the radius (~220 m north of Ataşehir)
+POST http://localhost:8080/api/couriers/locations
+Content-Type: application/json
+
+{"time": "2026-01-01T10:00:00Z", "courierId": "courier-1", "lat": 40.9943307, "lng": 29.1244229}
+
+### Batch: enter (counted), leave, re-enter after 30s (not counted), leave, re-enter after 90s (counted)
+POST http://localhost:8080/api/couriers/locations/batch
+Content-Type: application/json
+
+[
+  {"time": "2026-01-01T10:00:10Z", "courierId": "courier-1", "lat": 40.9927807, "lng": 29.1244229},
+  {"time": "2026-01-01T10:00:20Z", "courierId": "courier-1", "lat": 40.9943307, "lng": 29.1244229},
+  {"time": "2026-01-01T10:00:40Z", "courierId": "courier-1", "lat": 40.9927807, "lng": 29.1244229},
+  {"time": "2026-01-01T10:01:00Z", "courierId": "courier-1", "lat": 40.9943307, "lng": 29.1244229},
+  {"time": "2026-01-01T10:01:40Z", "courierId": "courier-1", "lat": 40.9927807, "lng": 29.1244229}
+]
+
+### Store entrances of courier-1 (expect 2)
+GET http://localhost:8080/api/couriers/courier-1/store-entrances
+
+### All store entrances
+GET http://localhost:8080/api/store-entrances
+
+### Total travel distance of courier-1 (expect ~862 m: 5 legs x ~172 m)
+GET http://localhost:8080/api/couriers/courier-1/total-distance

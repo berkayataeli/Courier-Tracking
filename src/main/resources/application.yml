@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      # always send "charset=UTF-8" so clients such as Windows PowerShell decode Turkish characters correctly
+      charset: UTF-8
+      force-response: true
+
+spring:
+  application:
+    name: courier-tracking
+
+courier-tracking:
+  stores-file: classpath:stores.json
+  store-radius-meters: 100
+  reentry-cooldown: 1m
+  # grid (spatial index, default) or linear (checks every store)
+  store-locator: grid
+  # only the most recent N entrances are kept in memory (bounded memory under sustained load)
+  max-stored-entrances: 100000
+
+logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
+  level:
+    com.migros.couriertracking: INFO
