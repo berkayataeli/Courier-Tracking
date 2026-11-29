@@ -9,6 +9,25 @@ A RESTful Spring Boot application that ingests streaming courier geolocations
 
 Stores are loaded from [`src/main/resources/stores.json`](src/main/resources/stores.json).
 
+## Quick start: one command
+
+Builds the project, runs all tests, starts the application in the background, sends a sample
+courier route and prints the result (2 store entrances, ~862 m) and the entrance logs:
+
+```bash
+./run.sh            # Linux / macOS / Git Bash
+run                 # Windows (cmd or PowerShell: .\run.cmd)
+```
+
+| Option | Linux / macOS | Windows |
+|---|---|---|
+| Skip the tests | `./run.sh --skip-tests` | `run --skip-tests` |
+| Stop the application | `./run.sh stop` | `run stop` |
+| Use another port | `PORT=9090 ./run.sh` | `run -Port 9090` |
+
+The application keeps running after the script; its logs are in `target/app-<port>.log`
+(e.g. `target/app-8080.log`). It runs from its own copy of the jar, so rebuilding does not affect it.
+
 ## Requirements
 
 - Java 17+
